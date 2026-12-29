@@ -1,14 +1,36 @@
-﻿# SMS Spam Detection — AI Course Project
+# SMS Spam Detection
 
-A machine learning classification project built in Python and Jupyter Notebook to detect spam vs. ham SMS messages.
+A machine learning model that tells spam text messages from normal ones.
 
-## Project Contents
-- `Spam.ipynb` — Data preprocessing, feature extraction, model training, and evaluation notebook.
-- `spam_sms.csv` — Labeled SMS dataset used for training and testing.
-- `report/` — Full project documentation (`.docx` and `.pdf`).
+Team course project (CSE-322, Artificial Intelligence and Expert System Lab, BUBT), 2026.
 
-## How to Run Locally
-1. Install Jupyter and required data science packages (`pandas`, `scikit-learn`, `numpy`).
-2. Launch Jupyter Notebook and open `Spam.ipynb`:
+**Team of 5:** Lajbonti Sarker, Md. Monirul Islam, Md. Jahidul Islam Shihab, Md. Al Nasir Uddin Siam, Yeasir Ibna Hasibur Rahman
 
-    jupyter notebook Spam.ipynb
+## Results
+
+Tested on 1,034 messages the model had not seen.
+
+| Measure | Result |
+| :-- | :-- |
+| Accuracy | 96.5% |
+| Spam messages caught | 109 of 145 (75%) |
+| Normal messages marked as spam by mistake | 0 of 889 |
+
+The model never blocked a normal message in this test, but it missed one in four spam messages. The notebook adds a small rule-based check for obvious spam.
+
+## How it works
+
+1. Clean the data and remove duplicates, which leaves 5,169 messages.
+2. Turn the text into numbers with TF-IDF.
+3. Train a Multinomial Naive Bayes model on 80% of the messages and test it on 20%.
+
+## Run it on Windows
+
+```powershell
+pip install -r requirements.txt
+jupyter notebook spam_detection.ipynb
+```
+
+## Dataset credit
+
+`spam_sms.csv` is the SMS Spam Collection by Tiago A. Almeida and José María Gómez Hidalgo, published by the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/228/sms+spam+collection). We did not create this data.
