@@ -1,3 +1,5 @@
+<a href="https://jahidulsh.github.io/#spam"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/desk-dark.webp"><img src="docs/desk-light.webp" alt="Two desk trays with envelopes, one for the inbox and one for spam" width="100%"></picture></a>
+
 # SMS Spam Detection
 
 A machine learning model that tells spam text messages from normal ones.
